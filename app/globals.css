@@ -1,0 +1,729 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  --background: #FBF7F0;
+  --foreground: #2E2E2E;
+  --card: #FBF7F0;
+  --card-foreground: #2E2E2E;
+  --popover: #FBF7F0;
+  --popover-foreground: #2E2E2E;
+  --primary: #4F5A2F;
+  --primary-foreground: #FBF7F0;
+  --secondary: #8E9367;
+  --secondary-foreground: #FBF7F0;
+  --muted: #C3C6A4;
+  --muted-foreground: #6B6B6B;
+  --accent: #A98B96;
+  --accent-foreground: #FBF7F0;
+  --destructive: oklch(0.577 0.245 27.325);
+  --destructive-foreground: oklch(0.577 0.245 27.325);
+  --border: #C3C6A4;
+  --input: #C3C6A4;
+  --ring: #8E9367;
+  --chart-1: #4F5A2F;
+  --chart-2: #8E9367;
+  --chart-3: #C3C6A4;
+  --chart-4: #A98B96;
+  --chart-5: #6B6B6B;
+  --radius: 0.625rem;
+  --sidebar: #FBF7F0;
+  --sidebar-foreground: #2E2E2E;
+  --sidebar-primary: #4F5A2F;
+  --sidebar-primary-foreground: #FBF7F0;
+  --sidebar-accent: #C3C6A4;
+  --sidebar-accent-foreground: #2E2E2E;
+  --sidebar-border: #C3C6A4;
+  --sidebar-ring: #8E9367;
+}
+
+.dark {
+  --background: #2E2E2E;
+  --foreground: #FBF7F0;
+  --card: #2E2E2E;
+  --card-foreground: #FBF7F0;
+  --popover: #2E2E2E;
+  --popover-foreground: #FBF7F0;
+  --primary: #8E9367;
+  --primary-foreground: #2E2E2E;
+  --secondary: #4F5A2F;
+  --secondary-foreground: #FBF7F0;
+  --muted: #6B6B6B;
+  --muted-foreground: #C3C6A4;
+  --accent: #A98B96;
+  --accent-foreground: #2E2E2E;
+  --destructive: oklch(0.396 0.141 25.723);
+  --destructive-foreground: oklch(0.637 0.237 25.331);
+  --border: #6B6B6B;
+  --input: #6B6B6B;
+  --ring: #8E9367;
+  --chart-1: #8E9367;
+  --chart-2: #C3C6A4;
+  --chart-3: #4F5A2F;
+  --chart-4: #A98B96;
+  --chart-5: #FBF7F0;
+  --sidebar: #2E2E2E;
+  --sidebar-foreground: #FBF7F0;
+  --sidebar-primary: #8E9367;
+  --sidebar-primary-foreground: #2E2E2E;
+  --sidebar-accent: #6B6B6B;
+  --sidebar-accent-foreground: #FBF7F0;
+  --sidebar-border: #6B6B6B;
+  --sidebar-ring: #8E9367;
+}
+
+@theme inline {
+  --font-sans: var(--font-cormorant), 'Cormorant Garamond', 'Georgia', serif;
+  --font-serif: var(--font-cormorant), 'Cormorant Garamond', 'Georgia', serif;
+  --font-script: Georgia, cursive;
+  --font-mono: 'Geist Mono', 'Geist Mono Fallback';
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+.font-script {
+  font-family: var(--font-script), 'Great Vibes', cursive;
+}
+
+/* Hide scrollbar for horizontal gallery */
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+
+/* Scroll Animation Classes */
+.animate-on-scroll {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1), transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.animate-on-scroll.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.animate-fade-in {
+  opacity: 0;
+  transition: opacity 1s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.animate-fade-in.visible {
+  opacity: 1;
+}
+
+.animate-slide-up {
+  opacity: 0;
+  transform: translateY(60px);
+  transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1), transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.animate-slide-up.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.animate-slide-left {
+  opacity: 0;
+  transform: translateX(-40px);
+  transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1), transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.animate-slide-left.visible {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.animate-slide-right {
+  opacity: 0;
+  transform: translateX(40px);
+  transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1), transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.animate-slide-right.visible {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.animate-scale-in {
+  opacity: 0;
+  transform: scale(0.9);
+  transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1), transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.animate-scale-in.visible {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* Stagger delays */
+.delay-100 { transition-delay: 100ms; }
+.delay-200 { transition-delay: 200ms; }
+.delay-300 { transition-delay: 300ms; }
+.delay-400 { transition-delay: 400ms; }
+.delay-500 { transition-delay: 500ms; }
+.delay-600 { transition-delay: 600ms; }
+.delay-700 { transition-delay: 700ms; }
+.delay-800 { transition-delay: 800ms; }
+
+/* Smooth scroll behavior */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Subtle zoom effect for images on scroll */
+.animate-zoom-in {
+  opacity: 0;
+  transform: scale(1.05);
+  transition: opacity 1s cubic-bezier(0.22, 1, 0.36, 1), transform 1.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.animate-zoom-in.visible {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* Floating animation for decorative elements */
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+.animate-float {
+  animation: float 4s ease-in-out infinite;
+}
+
+/* Subtle pulse for interactive elements */
+@keyframes subtle-pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.7;
+  }
+}
+
+.animate-subtle-pulse {
+  animation: subtle-pulse 2s ease-in-out infinite;
+}
+
+/* Reveal from bottom with blur */
+.animate-reveal {
+  opacity: 0;
+  transform: translateY(30px);
+  filter: blur(10px);
+  transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1), 
+              transform 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+              filter 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.animate-reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+  filter: blur(0);
+}
+
+/* Draw line animation */
+.animate-draw-line {
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform 1s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.animate-draw-line.visible {
+  transform: scaleX(1);
+}
+
+/* Guest memory gallery */
+.memory-tile {
+  opacity: 0;
+  transform: translateY(34px) scale(0.97) rotate(calc(var(--memory-tilt, 0deg) * -1));
+  filter: saturate(0.82);
+  box-shadow: 0 8px 24px rgba(46, 46, 46, 0);
+  transition:
+    opacity 700ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 900ms cubic-bezier(0.22, 1, 0.36, 1),
+    filter 900ms ease,
+    box-shadow 600ms ease;
+  transition-delay: var(--memory-delay, 0ms);
+  will-change: opacity, transform;
+}
+
+.memory-tile.is-visible {
+  opacity: 1;
+  transform: translateY(0) scale(1) rotate(var(--memory-tilt, 0deg));
+  filter: saturate(1);
+  box-shadow: 0 7px 22px rgba(46, 46, 46, 0.1);
+}
+
+.memory-tile.is-visible:hover {
+  z-index: 2;
+  transform: translateY(-2px) scale(1.012) rotate(0deg);
+  box-shadow: 0 14px 34px rgba(46, 46, 46, 0.18);
+}
+
+/* Wedding camera and gallery motion language */
+.wedding-paper {
+  background-color: #f4efe6;
+  background-image:
+    radial-gradient(circle at 18% 14%, rgba(255, 255, 255, 0.72), transparent 31%),
+    radial-gradient(circle at 84% 82%, rgba(169, 139, 150, 0.08), transparent 28%),
+    linear-gradient(115deg, rgba(79, 90, 47, 0.025), transparent 35%, rgba(255, 255, 255, 0.2));
+}
+
+@keyframes wedding-rise {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+    filter: blur(3px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+  }
+}
+
+.wedding-rise {
+  opacity: 0;
+  animation: wedding-rise 850ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.wedding-delay-1 { animation-delay: 60ms; }
+.wedding-delay-2 { animation-delay: 140ms; }
+.wedding-delay-3 { animation-delay: 220ms; }
+.wedding-delay-4 { animation-delay: 310ms; }
+.wedding-delay-5 { animation-delay: 400ms; }
+.wedding-delay-6 { animation-delay: 490ms; }
+.wedding-delay-7 { animation-delay: 580ms; }
+
+@keyframes wedding-line-draw {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+.wedding-line-draw {
+  transform: scaleX(0);
+  transform-origin: center;
+  animation: wedding-line-draw 900ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.wedding-line-draw.wedding-delay-4 {
+  animation-delay: 310ms;
+}
+
+@keyframes botanical-breathe {
+  0%, 100% { translate: 0 0; }
+  50% { translate: 0 -5px; }
+}
+
+.wedding-botanical {
+  width: auto;
+  object-fit: contain;
+  animation: botanical-breathe 7s ease-in-out 1.6s infinite;
+}
+
+@keyframes petal-drift {
+  0%, 100% { transform: translate3d(0, 0, 0) rotate(24deg); opacity: 0.18; }
+  45% { transform: translate3d(7px, -14px, 0) rotate(39deg); opacity: 0.32; }
+  75% { transform: translate3d(-4px, -7px, 0) rotate(31deg); opacity: 0.23; }
+}
+
+.wedding-petal {
+  pointer-events: none;
+  position: absolute;
+  z-index: 0;
+  width: 16px;
+  height: 22px;
+  background: url("/images/botanical.svg") center / contain no-repeat;
+  filter: saturate(0.75);
+  animation: petal-drift 8s ease-in-out infinite;
+}
+
+.wedding-petal-one { left: 8%; top: 18%; }
+.wedding-petal-two { right: 14%; top: 58%; animation-delay: -2.7s; transform: scale(0.8); }
+.wedding-petal-three { left: 16%; bottom: 11%; animation-delay: -5.1s; transform: scale(0.65); }
+
+.camera-journey {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0;
+  color: #777b53;
+}
+
+.camera-journey li {
+  position: relative;
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  text-align: center;
+}
+
+.camera-journey li:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  top: 9px;
+  left: calc(50% + 15px);
+  width: calc(100% - 30px);
+  height: 1px;
+  background: linear-gradient(90deg, rgba(142, 147, 103, 0.55), rgba(142, 147, 103, 0.12));
+}
+
+.camera-journey span {
+  display: grid;
+  width: 19px;
+  height: 19px;
+  place-items: center;
+  border: 1px solid rgba(79, 90, 47, 0.28);
+  border-radius: 999px;
+  background: rgba(251, 247, 240, 0.8);
+  font-size: 8px;
+  letter-spacing: 0.05em;
+}
+
+.camera-journey small {
+  max-width: 86px;
+  font-size: 9px;
+  line-height: 1.25;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+}
+
+.wedding-card {
+  position: relative;
+  isolation: isolate;
+}
+
+.wedding-card::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 7px;
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  border-radius: calc(2rem - 7px);
+  pointer-events: none;
+}
+
+.wedding-code-input {
+  transition: border-color 300ms ease, letter-spacing 300ms ease;
+}
+
+.wedding-code-input:focus {
+  letter-spacing: 0.16em;
+}
+
+.wedding-primary-action {
+  position: relative;
+  overflow: hidden;
+}
+
+.wedding-primary-action::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(105deg, transparent 32%, rgba(255, 255, 255, 0.2) 48%, transparent 64%);
+  transform: translateX(-130%);
+  transition: transform 700ms ease;
+}
+
+.wedding-primary-action:hover::after,
+.wedding-primary-action:focus-visible::after {
+  transform: translateX(130%);
+}
+
+.guest-choice {
+  transition: border-color 250ms ease, background-color 250ms ease, color 250ms ease, transform 250ms ease;
+}
+
+.guest-choice:hover {
+  transform: translateX(3px);
+}
+
+@keyframes saved-memory-enter {
+  from { opacity: 0; transform: translateY(22px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes polaroid-develop {
+  0% { opacity: 0; transform: translateY(34px) rotate(-5deg) scale(0.9); filter: saturate(0); }
+  55% { opacity: 1; filter: saturate(0.45); }
+  100% { opacity: 1; transform: translateY(0) rotate(-1.5deg) scale(1); filter: saturate(1); }
+}
+
+@keyframes seal-pop {
+  0% { opacity: 0; transform: scale(0.5) rotate(-18deg); }
+  70% { opacity: 1; transform: scale(1.08) rotate(3deg); }
+  100% { opacity: 1; transform: scale(1) rotate(0); }
+}
+
+.saved-memory-enter {
+  animation: saved-memory-enter 700ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.success-seal {
+  animation: seal-pop 680ms cubic-bezier(0.22, 1, 0.36, 1) 160ms both;
+}
+
+.polaroid-keepsake {
+  transform-origin: 50% 15%;
+  animation: polaroid-develop 1.15s cubic-bezier(0.22, 1, 0.36, 1) 220ms both;
+}
+
+.camera-shell {
+  background-image:
+    radial-gradient(circle at 50% -20%, rgba(142, 147, 103, 0.2), transparent 42%),
+    linear-gradient(180deg, #24271f, #171914);
+}
+
+.camera-toolbar {
+  animation: wedding-rise 650ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.camera-viewfinder {
+  isolation: isolate;
+  animation: camera-frame-enter 800ms cubic-bezier(0.22, 1, 0.36, 1) 80ms both;
+}
+
+@keyframes camera-frame-enter {
+  from { opacity: 0; transform: scale(0.975); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+.viewfinder-corner {
+  position: absolute;
+  z-index: 20;
+  width: 26px;
+  height: 26px;
+  pointer-events: none;
+  opacity: 0.52;
+}
+
+.viewfinder-corner-tl { top: 14px; left: 14px; border-top: 1px solid white; border-left: 1px solid white; }
+.viewfinder-corner-tr { top: 14px; right: 14px; border-top: 1px solid white; border-right: 1px solid white; }
+.viewfinder-corner-bl { bottom: 14px; left: 14px; border-bottom: 1px solid white; border-left: 1px solid white; }
+.viewfinder-corner-br { right: 14px; bottom: 14px; border-right: 1px solid white; border-bottom: 1px solid white; }
+
+@keyframes focus-ring {
+  0% { opacity: 0; transform: scale(1.35); }
+  35% { opacity: 0.8; }
+  100% { opacity: 0; transform: scale(0.72); }
+}
+
+.camera-focus-ring {
+  width: 64px;
+  height: 64px;
+  border: 1px solid rgba(251, 247, 240, 0.8);
+  border-radius: 12px;
+  animation: focus-ring 1.25s ease-in-out infinite;
+}
+
+.camera-preview-enter {
+  animation: camera-frame-enter 500ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.camera-mode-toggle {
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.04);
+}
+
+@keyframes shutter-ready {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(251, 247, 240, 0); }
+  50% { box-shadow: 0 0 0 7px rgba(251, 247, 240, 0.07); }
+}
+
+.camera-shutter.is-ready {
+  animation: shutter-ready 2.8s ease-in-out infinite;
+}
+
+.shot-counter-dot.is-remaining {
+  box-shadow: 0 0 7px rgba(251, 247, 240, 0.42);
+}
+
+.gallery-hero {
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.16), transparent),
+    radial-gradient(circle at 88% 10%, rgba(142, 147, 103, 0.08), transparent 25%);
+}
+
+.gallery-scroll-mark {
+  display: inline-flex;
+  width: 15px;
+  height: 25px;
+  justify-content: center;
+  border: 1px solid rgba(115, 118, 80, 0.35);
+  border-radius: 999px;
+  padding-top: 5px;
+}
+
+@keyframes gallery-scroll-drop {
+  0% { opacity: 0; transform: translateY(0); }
+  35% { opacity: 0.8; }
+  100% { opacity: 0; transform: translateY(8px); }
+}
+
+.gallery-scroll-mark span {
+  width: 2px;
+  height: 4px;
+  border-radius: 999px;
+  background: currentColor;
+  animation: gallery-scroll-drop 1.8s ease-in-out infinite;
+}
+
+.memory-collage {
+  background: rgba(79, 90, 47, 0.06);
+}
+
+@keyframes gallery-state-enter {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.gallery-state-enter {
+  animation: gallery-state-enter 700ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.memory-developing-stack {
+  position: relative;
+  width: 72px;
+  height: 62px;
+}
+
+.memory-developing-card {
+  position: absolute;
+  inset: 3px 12px 7px;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(79, 90, 47, 0.12);
+  background: #fffdf9;
+  color: #a98b96;
+  box-shadow: 0 8px 20px rgba(46, 46, 46, 0.08);
+  animation: developing-card 2.4s ease-in-out infinite;
+}
+
+.memory-developing-card:nth-child(1) { transform: rotate(-9deg) translate(-8px, 3px); animation-delay: -1.6s; }
+.memory-developing-card:nth-child(2) { transform: rotate(8deg) translate(8px, 2px); animation-delay: -0.8s; }
+.memory-developing-card:nth-child(3) { transform: rotate(-1deg); }
+
+@keyframes developing-card {
+  0%, 100% { filter: saturate(0.25); opacity: 0.72; }
+  50% { filter: saturate(1); opacity: 1; }
+}
+
+.empty-polaroid {
+  animation: botanical-breathe 5s ease-in-out infinite;
+}
+
+@keyframes lightbox-enter {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes lightbox-media-enter {
+  from { opacity: 0; transform: translateY(10px) scale(0.97); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.gallery-lightbox {
+  animation: lightbox-enter 280ms ease-out both;
+}
+
+.gallery-lightbox-media {
+  animation: lightbox-media-enter 520ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .memory-tile,
+  .memory-tile.is-visible {
+    opacity: 1;
+    transform: none;
+    filter: none;
+    transition: none;
+  }
+
+  .wedding-rise,
+  .wedding-line-draw,
+  .wedding-botanical,
+  .wedding-petal,
+  .saved-memory-enter,
+  .success-seal,
+  .polaroid-keepsake,
+  .camera-toolbar,
+  .camera-viewfinder,
+  .camera-focus-ring,
+  .camera-preview-enter,
+  .camera-shutter.is-ready,
+  .gallery-scroll-mark span,
+  .gallery-state-enter,
+  .memory-developing-card,
+  .empty-polaroid,
+  .gallery-lightbox,
+  .gallery-lightbox-media {
+    opacity: 1;
+    translate: none;
+    transform: none;
+    filter: none;
+    animation: none;
+  }
+
+  .wedding-primary-action::after {
+    display: none;
+  }
+}
+
